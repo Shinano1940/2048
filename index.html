@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>网页版2048游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div id="game" class="game">
+      <div class="game-score-panel">
+        <div class="game-score">分数：<span id="game_score">0</span></div>
+        <div class="game-best">最高分：<span id="game_best">0</span></div>
+      </div>
+      <div class="game-toolbar">
+        <span id="game_restart_toolbar" class="game-toolbar-btn">↻ 重新开始</span>
+        <span id="game_undo" class="game-toolbar-btn game-disabled">↩ 撤销</span>
+        <label class="game-size-label">
+          棋盘
+          <select id="game_size" class="game-size-select">
+            <option value="3">3×3</option>
+            <option value="4">4×4</option>
+            <option value="5">5×5</option>
+            <option value="6">6×6</option>
+          </select>
+        </label>
+      </div>
+      <div id="game_container" class="game-container">
+        <div id="game_over" class="game-over game-hide">
+          <div class="game-over-info">
+            <div id="game_over_info"></div>
+            <span id="game_continue" class="game-hide">继续游戏</span>
+            <span id="game_restart">重新开始</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/Game2048.js"></script>
+    <script>
+      Game2048({ prefix: 'game', len: 4, size: 100, margin: 20 });
+    </script>
+  </body>
+</html>
